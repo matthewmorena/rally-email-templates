@@ -1,0 +1,27 @@
+{
+  "name": "rally-email-templates",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "email dev --dir src/examples",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-email": "6.11.23"
+  },
+  "devDependencies": {
+    "@react-email/ui": "6.11.23",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.18",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "private": true
+}
