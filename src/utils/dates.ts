@@ -23,3 +23,21 @@ export function formatEasternDateTime(date: Date): string {
     timeZoneName: "short",
   }).format(date);
 }
+// Compact date labels for fixture cards. The timezone is explicitly Eastern,
+// regardless of the host environment or the recipient's browser settings.
+export function formatEasternFixtureTime(date: Date): string {
+  const dateLabel = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  }).format(date);
+  const timeLabel = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(date);
+
+  return `${dateLabel} · ${timeLabel}`;
+}

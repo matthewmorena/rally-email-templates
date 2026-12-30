@@ -13,6 +13,18 @@ import {
   type RsvpConfirmationEmailProps,
 } from "./templates/RsvpConfirmationEmail";
 
+import {
+  UpcomingGamesDigestEmail,
+  upcomingGamesDigestSubject,
+  type UpcomingGamesDigestEmailProps,
+} from "./templates/UpcomingGamesDigestEmail";
+
+import {
+  WelcomeEmail,
+  welcomeSubject,
+  type WelcomeEmailProps,
+} from "./templates/WelcomeEmail";
+
 export interface RenderedEmail {
   subject: string;
   html: string;
@@ -48,4 +60,19 @@ export function renderRsvpConfirmation(
     rsvpConfirmationSubject,
     <RsvpConfirmationEmail {...props} />,
   );
+}
+
+export function renderUpcomingGamesDigest(
+  props: UpcomingGamesDigestEmailProps,
+): Promise<RenderedEmail> {
+  return renderEmail(
+    upcomingGamesDigestSubject,
+    <UpcomingGamesDigestEmail {...props} />,
+  );
+}
+
+export function renderWelcome(
+  props: WelcomeEmailProps,
+): Promise<RenderedEmail> {
+  return renderEmail(welcomeSubject, <WelcomeEmail {...props} />);
 }

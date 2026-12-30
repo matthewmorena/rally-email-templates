@@ -1,5 +1,6 @@
 import {
   copyFile,
+  cp,
   mkdir,
   readFile,
   writeFile,
@@ -12,6 +13,7 @@ interface EmailManifestEntry {
   category: string;
   description: string;
   source: string;
+  supportingSources?: { title: string; source: string }[];
   subject: string;
   html: string;
   text: string;
@@ -55,6 +57,16 @@ for (const entry of manifest) {
     path.join(sourceDirectory, htmlSourceFile),
   );
 
+  const supportingLinks: string[] = [];
+
+  for (const supporting of entry.supportingSources ?? []) {
+    const fileName = `${entry.id}-${path.basename(supporting.source)}.txt`;
+    await copyFile(supporting.source, path.join(sourceDirectory, fileName));
+    supportingLinks.push(
+      `<a href="source/${escapeHtml(fileName)}">${escapeHtml(supporting.title)}</a>`,
+    );
+  }
+
   sections.push(`
     <article class="template">
       <div class="template-info">
@@ -82,6 +94,7 @@ for (const entry of manifest) {
           <a href="source/${escapeHtml(sourceFile)}">
             TSX source
           </a>
+          ${supportingLinks.join("\n")}
         </nav>
       </div>
 
@@ -168,6 +181,7 @@ await Promise.all([
   ),
   copyFile("site/styles.css", path.join(outputDirectory, "styles.css")),
   copyFile("site/preview.js", path.join(outputDirectory, "preview.js")),
+  cp("site/assets", path.join(outputDirectory, "assets"), { recursive: true }),
 ]);
 
 console.log("Showcase built successfully.");

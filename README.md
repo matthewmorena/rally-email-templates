@@ -8,7 +8,7 @@ This repository provides reusable email components, typed template
 interfaces, HTML and plain-text rendering, automated tests, and a
 public showcase independent of the private Rally application.
 
-**[View the live showcase](YOUR_GITHUB_PAGES_URL)**
+**[View the live showcase](https://matthewmorena.github.io/rally-email-templates/)**
 
 ## Templates
 
@@ -16,6 +16,8 @@ public showcase independent of the private Rally application.
 | --- | --- | --- |
 | [Venue Invitation](src/templates/VenueInvitationEmail.tsx) | Marketing | Introduce prospective venues to Rally |
 | [RSVP Confirmation](src/templates/RsvpConfirmationEmail.tsx) | Transactional | Confirm participation and communicate gathering details |
+| [Upcoming Games Digest](src/templates/UpcomingGamesDigestEmail.tsx) | Marketing | Round up upcoming fixtures and help fans find places to watch |
+| [Welcome to Rally](src/templates/WelcomeEmail.tsx) | Lifecycle marketing | Introduce new fans to finding games and joining watch parties |
 
 All public examples use fictional recipient, venue, and event data.
 
@@ -28,6 +30,10 @@ All public examples use fictional recipient, venue, and event data.
 - Explicit timezone formatting with daylight saving time handling.
 - HTTPS URL validation and required-field validation.
 - Marketing-specific footer with address and unsubscribe support.
+- Responsive presentation tables with mobile stacking, chronological
+  fixture collections, and empty and odd-count layout handling.
+- Inline JPEG imagery with descriptive alt text, a fluid width and
+  explicit desktop dimensions; the welcome message and CTA remain live text.
 - Automated rendering and content validation tests.
 - Static showcase deployed through GitHub Actions and GitHub Pages.
 
@@ -77,22 +83,49 @@ src/
   utils/          URL and date utilities
   render.tsx      Public rendering interface
 scripts/          Rendering and showcase generation
-site/             Static showcase assets
+site/             Static showcase assets and original demo imagery
 tests/            Automated tests
 docs/             Production integration notes
 ```
 
 ## Validation
 
-The initial test suite covers template rendering, personalization
+The test suite covers template rendering, personalization
 fallbacks, date formatting, required content, URL validation,
-HTML escaping, and marketing footer requirements.
+HTML escaping, and marketing footer requirements. Digest tests
+also cover chronological ordering, incomplete data, duplicate
+game IDs, and collection layout markup. Welcome tests cover
+image metadata, omitted imagery, and live text and CTA content.
 
 GitHub Actions runs type checking, tests, and the showcase build
 before deployment.
 
 Browser previews and automated tests do not replace testing in
 individual email clients.
+
+## Email layout and accessibility
+
+The digest's presentation table uses explicit percentage widths
+and inline layout properties as the default. A media query stacks
+cards at widths of 480px or less; an odd final card spans the row.
+The showcase also links to the responsive grid component source.
+The game links use the matchup names as their visible text rather
+than identical "View game" links. Dates are formatted in Eastern
+Time and do not depend on the rendering machine's timezone.
+
+Both new templates reuse the shared React Email button, which
+emits MSO-specific padding markup for classic Outlook. The grid
+also includes MSO table spacing declarations. These are compatibility
+techniques, not claims of verified rendering in individual clients.
+
+The welcome hero is an original AI-generated illustrative photograph
+created for this project. It is not a photograph of a real Rally event.
+It contains no licensed stock image or official sports marks. See
+[image provenance and preview notes](docs/welcome-image.md).
+
+The image URL must be HTTPS. The text, heading and CTA do not depend
+on the image; the template also supports omitting it entirely. Browser
+previews should be reviewed with images disabled as well as enabled.
 
 ## Production integration
 

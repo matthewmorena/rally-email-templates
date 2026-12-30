@@ -16,6 +16,7 @@ interface EmailLayoutProps {
   footerNote: string;
   footerContent?: ReactNode;
   children: ReactNode;
+  headContent?: ReactNode;
 }
 
 export function EmailLayout({
@@ -23,6 +24,7 @@ export function EmailLayout({
   footerNote,
   footerContent,
   children,
+  headContent,
 }: EmailLayoutProps) {
   return (
     <Html lang="en">
@@ -31,6 +33,7 @@ export function EmailLayout({
           name="viewport"
           content="width=device-width, initial-scale=1"
         />
+        {headContent}
       </Head>
       <Preview>{preview}</Preview>
 

@@ -4,6 +4,8 @@ import path from "node:path";
 import {
   renderVenueInvitation,
   renderRsvpConfirmation,
+  renderUpcomingGamesDigest,
+  renderWelcome,
 } from "../src/render";
 
 import {
@@ -13,6 +15,9 @@ import {
 import {
   rsvpConfirmationExample,
 } from "../src/examples/rsvp-confirmation";
+
+import { upcomingGamesDigestExample } from "../src/examples/upcoming-games-digest";
+import { welcomeExample } from "../src/examples/welcome";
 
 const outputDirectory = path.resolve("dist", "emails");
 
@@ -33,6 +38,28 @@ const emails = [
     description: "A confirmation with fixture, gathering, and venue details.",
     source: "src/templates/RsvpConfirmationEmail.tsx",
   },
+  {
+    id: "upcoming-games-digest",
+    title: "Upcoming Games Digest",
+    email: await renderUpcomingGamesDigest(upcomingGamesDigestExample),
+    category: "Marketing",
+    description: "An upcoming fixture roundup with a featured game and responsive matchup cards.",
+    source: "src/templates/UpcomingGamesDigestEmail.tsx",
+    supportingSources: [
+      {
+        title: "Responsive grid source",
+        source: "src/components/ResponsiveGameGrid.tsx",
+      },
+    ],
+  },
+  {
+    id: "welcome",
+    title: "Welcome to Rally",
+    email: await renderWelcome(welcomeExample),
+    category: "Lifecycle marketing",
+    description: "A welcome campaign with an original image, live text, and guidance for new fans.",
+    source: "src/templates/WelcomeEmail.tsx",
+  },
 ];
 
 await mkdir(outputDirectory, { recursive: true });
@@ -45,6 +72,7 @@ for (const {
   category,
   description,
   source,
+  supportingSources,
   email,
 } of emails) {
   const htmlFile = `${id}.html`;
@@ -69,6 +97,7 @@ for (const {
     category,
     description,
     source,
+    supportingSources,
     subject: email.subject,
     html: htmlFile,
     text: textFile,
