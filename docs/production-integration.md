@@ -66,11 +66,24 @@ validation.
 
 ## Marketing email
 
-The venue invitation is a marketing email rather than a
-transactional notification.
+The venue invitation, upcoming games digest, and welcome email
+are marketing communications rather than authentication or
+essential transactional notifications. The welcome template is
+not an account verification or password-reset email.
 
-The template supports a business mailing address and an
-unsubscribe URL, but does not implement consent management,
+The application must select eligible recipients and resolve
+the relevant upcoming games before rendering the digest.
+Templates sort the supplied fixtures but do not query, filter
+by current time, or determine recipient eligibility. An empty
+digest is supported for previews; production orchestration can
+choose to skip sending it entirely.
+
+The welcome campaign should use eligible lifecycle/marketing
+recipients and a stable, externally accessible HTTPS image URL.
+Do not generate auth tokens or account verification links here.
+
+These templates support a business mailing address and an
+unsubscribe URL, but do not implement consent management,
 suppression lists, or unsubscribe processing.
 
 Before sending:

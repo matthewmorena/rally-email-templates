@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatEasternDateTime,
+  formatEasternFixtureTime,
   parseInstant,
 } from "../src/utils/dates";
 
@@ -20,6 +21,13 @@ describe("Email date formatting", () => {
     );
 
     expect(result).toMatch(/1:30\s*PM\s*EDT/);
+  });
+
+  it("formats compact fixture times with Eastern timezone and day rollover", () => {
+    expect(formatEasternFixtureTime(parseInstant("2027-01-17T02:00:00Z")))
+      .toMatch(/Sat, Jan 16.*9:00\s*PM\s*EST/);
+    expect(formatEasternFixtureTime(parseInstant("2027-07-16T17:30:00Z")))
+      .toMatch(/1:30\s*PM\s*EDT/);
   });
 
   it("rejects timestamps without explicit offsets", () => {
