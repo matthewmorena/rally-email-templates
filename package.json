@@ -6,7 +6,8 @@
     "test": "vitest run",
     "dev": "email dev --dir src/examples",
     "typecheck": "tsc --noEmit",
-    "render": "tsx scripts/render.ts"
+    "render": "tsx scripts/render.ts",
+    "build": "npm run render && tsx scripts/build-showcase.ts"
   },
   "keywords": [],
   "type": "module",

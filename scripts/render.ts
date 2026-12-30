@@ -21,11 +21,17 @@ const emails = [
     id: "venue-invitation",
     title: "Venue Invitation",
     email: await renderVenueInvitation(venueInvitationExample),
+    category: "Marketing",
+    description: "A personalized introduction for prospective Rally venues.",
+    source: "src/templates/VenueInvitationEmail.tsx",
   },
   {
     id: "rsvp-confirmation",
     title: "RSVP Confirmation",
     email: await renderRsvpConfirmation(rsvpConfirmationExample),
+    category: "Transactional",
+    description: "A confirmation with fixture, gathering, and venue details.",
+    source: "src/templates/RsvpConfirmationEmail.tsx",
   },
 ];
 
@@ -33,7 +39,14 @@ await mkdir(outputDirectory, { recursive: true });
 
 const manifest = [];
 
-for (const { id, title, email } of emails) {
+for (const {
+  id,
+  title,
+  category,
+  description,
+  source,
+  email,
+} of emails) {
   const htmlFile = `${id}.html`;
   const textFile = `${id}.txt`;
 
@@ -53,6 +66,9 @@ for (const { id, title, email } of emails) {
   manifest.push({
     id,
     title,
+    category,
+    description,
+    source,
     subject: email.subject,
     html: htmlFile,
     text: textFile,
