@@ -23,22 +23,6 @@ const outputDirectory = path.resolve("dist", "emails");
 
 const emails = [
   {
-    id: "venue-invitation",
-    title: "Venue Invitation",
-    email: await renderVenueInvitation(venueInvitationExample),
-    category: "Marketing",
-    description: "A personalized introduction for prospective Rally venues.",
-    source: "src/templates/VenueInvitationEmail.tsx",
-  },
-  {
-    id: "rsvp-confirmation",
-    title: "RSVP Confirmation",
-    email: await renderRsvpConfirmation(rsvpConfirmationExample),
-    category: "Transactional",
-    description: "A confirmation with fixture, gathering, and venue details.",
-    source: "src/templates/RsvpConfirmationEmail.tsx",
-  },
-  {
     id: "upcoming-games-digest",
     title: "Upcoming Games Digest",
     email: await renderUpcomingGamesDigest(upcomingGamesDigestExample),
@@ -59,6 +43,22 @@ const emails = [
     category: "Lifecycle marketing",
     description: "A welcome campaign with an original image, live text, and guidance for new fans.",
     source: "src/templates/WelcomeEmail.tsx",
+  },
+  {
+    id: "venue-invitation",
+    title: "Venue Invitation",
+    email: await renderVenueInvitation(venueInvitationExample),
+    category: "Marketing",
+    description: "A personalized introduction for prospective Rally venues.",
+    source: "src/templates/VenueInvitationEmail.tsx",
+  },
+  {
+    id: "rsvp-confirmation",
+    title: "RSVP Confirmation",
+    email: await renderRsvpConfirmation(rsvpConfirmationExample),
+    category: "Transactional",
+    description: "A confirmation with fixture, gathering, and venue details.",
+    source: "src/templates/RsvpConfirmationEmail.tsx",
   },
 ];
 
